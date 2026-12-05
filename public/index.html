@@ -374,7 +374,7 @@
       position: relative;
       width: 100%;
       padding-top: 10vh;
-      padding-bottom: 25vh;
+      padding-bottom: 430px;
       overflow: visible;
     }
 
@@ -388,17 +388,20 @@
       z-index: 1;
     }
 
-    #dark-veil-canvas {
+    #halftone-saturn-canvas {
       position: absolute;
-      bottom: -38px;
-      left: -50px;
-      width: calc(100% + 100px);
-      height: 380px;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 440px;
       pointer-events: none;
       z-index: 1;
       opacity: 0;
-      filter: blur(22px);
-      transition: opacity 0.8s ease;
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #halftone-saturn-canvas.is-visible {
+      opacity: 1;
     }
 
     .section-row {
@@ -661,11 +664,12 @@
       z-index: 5 !important;
     }
 
-    /* Priority 1: Highest (Slightly larger, featured prominence) */
+    /* Priority 1: Highest (Largest, featured prominence on left) */
     .scatter-priority-1,
     .scatter-card-p1,
     .scatter-card-1 {
       grid-column: 1 / span 5;
+      grid-row: 1;
       min-height: 410px;
       padding: 28px 26px;
       justify-content: space-between;
@@ -674,12 +678,13 @@
       z-index: 2;
     }
 
-    /* Priority 3: Lowest (Slightly more compact, offset downward) */
+    /* Priority 3: Lowest (Most compact, offset downward in center) */
     .scatter-priority-3,
     .scatter-card-p3,
     .scatter-card-2 {
-      grid-column: 6 / span 4;
-      min-height: 340px;
+      grid-column: 6 / span 3;
+      grid-row: 1;
+      min-height: 335px;
       padding: 22px 20px;
       justify-content: space-between;
       margin-top: 85px;
@@ -687,11 +692,12 @@
       z-index: 2;
     }
 
-    /* Priority 2: Medium (Balanced scale, pulled slightly up) */
+    /* Priority 2: Medium (Balanced scale, pulled slightly up on right) */
     .scatter-priority-2,
     .scatter-card-p2,
     .scatter-card-3 {
-      grid-column: 10 / span 3;
+      grid-column: 9 / span 4;
+      grid-row: 1;
       min-height: 375px;
       padding: 24px 22px;
       justify-content: space-between;
@@ -765,6 +771,10 @@
       color: var(--muted-color);
       margin-bottom: 16px;
       flex-grow: 1;
+    }
+
+    .scatter-card-desc + .scatter-card-desc {
+      margin-top: -6px;
     }
 
     .scatter-card-link {
@@ -1243,36 +1253,6 @@
       stroke-dashoffset: 0 !important;
     }
 
-    /* Dynamic Aurora Motion */
-    @keyframes aurora-wave-0 {
-      0% { transform: translateX(0) scaleY(1); }
-      50% { transform: translateX(-35px) scaleY(1.08) skewX(-2deg); }
-      100% { transform: translateX(0) scaleY(1); }
-    }
-    @keyframes aurora-wave-1 {
-      0% { transform: translateX(0) scaleY(1.05); }
-      50% { transform: translateX(45px) scaleY(0.96) skewX(2.5deg); }
-      100% { transform: translateX(0) scaleY(1.05); }
-    }
-    @keyframes aurora-wave-2 {
-      0% { transform: translateX(0) skewX(-1deg); }
-      50% { transform: translateX(-25px) skewX(2deg) scaleY(1.05); }
-      100% { transform: translateX(0) skewX(-1deg); }
-    }
-
-    .aurora-0 {
-      transform-origin: bottom center;
-      animation: aurora-wave-0 14s infinite ease-in-out;
-    }
-    .aurora-1 {
-      transform-origin: bottom center;
-      animation: aurora-wave-1 22s infinite ease-in-out;
-    }
-    .aurora-2 {
-      transform-origin: bottom center;
-      animation: aurora-wave-2 18s infinite ease-in-out;
-    }
-
     /* ==========================================================================
        4. Responsive Design (Mobile / Tablet)
        ========================================================================== */
@@ -1322,12 +1302,15 @@
       /* Sections Container mobile overrides */
       .sections-container {
         padding-top: 5vh;
-        padding-bottom: 12vh;
+        padding-bottom: 270px;
       }
 
-      .root-svg,
-      #dark-veil-canvas {
+      .root-svg {
         display: none !important;
+      }
+
+      #halftone-saturn-canvas {
+        height: 280px;
       }
 
       .section-row {
@@ -1396,6 +1379,9 @@
         gap: 16px;
       }
 
+      .scatter-priority-1,
+      .scatter-priority-2,
+      .scatter-priority-3,
       .scatter-card-1,
       .scatter-card-2,
       .scatter-card-3,
@@ -1463,8 +1449,8 @@
     <!-- SVG Tree Canvas -->
     <svg id="tree-svg" class="root-svg" xmlns="http://www.w3.org/2000/svg"></svg>
 
-    <!-- Dark Veil Canvas -->
-    <canvas id="dark-veil-canvas"></canvas>
+    <!-- Generative Halftone Saturn Canvas -->
+    <canvas id="halftone-saturn-canvas"></canvas>
 
     <!-- 01 / ABOUT ME (Two-column layout) -->
     <div class="section-row branch-left" id="section-about">
@@ -1579,7 +1565,34 @@
           <div class="scatter-card scatter-priority-1" data-priority="1">
             <div>
               <div class="scatter-card-eyebrow">
-                <span>PROJ_01 // OCR &amp; SEMANTIC NLP</span>
+                <span>PROJ_01 // MULTI-AGENT AI &amp; AUTOMATION</span>
+              </div>
+              <h3 class="scatter-card-title">
+                <a href="https://github.com/ShankarSrivathsa/job-notifier" target="_blank" rel="noopener noreferrer">Job Notifier</a>
+              </h3>
+              <div class="scatter-card-tags">
+                <span class="project-tag-pill">Python</span>
+                <span class="project-tag-pill">Google ADK</span>
+                <span class="project-tag-pill">Groq</span>
+                <span class="project-tag-pill">LiteLLM</span>
+                <span class="project-tag-pill">Pydantic</span>
+                <span class="project-tag-pill">Adzuna API</span>
+                <span class="project-tag-pill">Arbeitnow API</span>
+                <span class="project-tag-pill">GitHub Actions</span>
+              </div>
+              <p class="scatter-card-desc">Built a Python-based job notification system integrating Adzuna and Arbeitnow APIs, implementing keyword-based job filtering, JSON-based duplicate tracking, and automated email digests through scheduled GitHub Actions workflows.</p>
+              <p class="scatter-card-desc">Integrated Groq-hosted LLM inference through LiteLLM into a Google ADK multi-agent pipeline, designing agent instructions and Pydantic schemas to analyze job descriptions, evaluate candidate eligibility, and assess resume&ndash;job alignment.</p>
+            </div>
+            <a href="https://github.com/ShankarSrivathsa/job-notifier" target="_blank" rel="noopener noreferrer" class="scatter-card-link">
+              View Repository <span class="arrow-icon">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Project 2: Priority 2 (Medium) -->
+          <div class="scatter-card scatter-priority-2" data-priority="2">
+            <div>
+              <div class="scatter-card-eyebrow">
+                <span>PROJ_02 // OCR &amp; SEMANTIC NLP</span>
               </div>
               <h3 class="scatter-card-title">
                 <a href="https://github.com/ShankarSrivathsa/AI-Answer-Evaluation-System" target="_blank" rel="noopener noreferrer">AI Assisted Descriptive Answer Evaluation System</a>
@@ -1600,11 +1613,11 @@
             </a>
           </div>
 
-          <!-- Project 2: Priority 3 (Lowest / Smallest) -->
+          <!-- Project 3: Priority 3 (Lowest / Smallest) -->
           <div class="scatter-card scatter-priority-3" data-priority="3">
             <div>
               <div class="scatter-card-eyebrow">
-                <span>PROJ_02 // REGRESSION &amp; ML</span>
+                <span>PROJ_03 // REGRESSION &amp; ML</span>
               </div>
               <h3 class="scatter-card-title">
                 <a href="https://github.com/ShankarSrivathsa/smart-power-consumption-predictor" target="_blank" rel="noopener noreferrer">Smart Power Consumption Predictor</a>
@@ -1619,29 +1632,6 @@
               <p class="scatter-card-desc">Regression-based ML model predicting household power consumption with feature engineering preprocessing, scikit-learn evaluation metrics (MAE, RMSE), and Matplotlib/Seaborn trend visualizations. Built as part of a 3-member team.</p>
             </div>
             <a href="https://github.com/ShankarSrivathsa/smart-power-consumption-predictor" target="_blank" rel="noopener noreferrer" class="scatter-card-link">
-              View Repository <span class="arrow-icon">&rarr;</span>
-            </a>
-          </div>
-
-          <!-- Project 3: Priority 2 (Medium) -->
-          <div class="scatter-card scatter-priority-2" data-priority="2">
-            <div>
-              <div class="scatter-card-eyebrow">
-                <span>PROJ_03 // API &amp; AUTOMATION</span>
-              </div>
-              <h3 class="scatter-card-title">
-                <a href="https://github.com/ShankarSrivathsa/job-notifier" target="_blank" rel="noopener noreferrer">Job Notifier</a>
-              </h3>
-              <div class="scatter-card-tags">
-                <span class="project-tag-pill">Python</span>
-                <span class="project-tag-pill">Adzuna API</span>
-                <span class="project-tag-pill">Arbeitnow API</span>
-                <span class="project-tag-pill">GitHub Actions</span>
-                <span class="project-tag-pill">Email Automation</span>
-              </div>
-              <p class="scatter-card-desc">Built an automated job-matching tool (Python) that scrapes Adzuna and Arbeitnow APIs, filters listings by role fit, experience level, and location eligibility, and delivers daily email digests via GitHub Actions &mdash; built to solve my own job search friction as a fresher.</p>
-            </div>
-            <a href="https://github.com/ShankarSrivathsa/job-notifier" target="_blank" rel="noopener noreferrer" class="scatter-card-link">
               View Repository <span class="arrow-icon">&rarr;</span>
             </a>
           </div>
@@ -1823,7 +1813,7 @@
       
       <!-- Footer Line -->
       <div class="contact-footer">
-        TARGETING: SPACE-TECH &middot; R&amp;D &middot; ML ENGINEERING
+        TARGETING: AI/ML ENGINEER &middot; DATA ENGINEER &middot; DATA SCIENTIST
       </div>
     </div>
 
@@ -1895,8 +1885,8 @@
 
     const svg = document.getElementById('tree-svg');
     const container = document.querySelector('.sections-container');
-    const veilCanvas = document.getElementById('dark-veil-canvas');
-    const veilCtx = veilCanvas ? veilCanvas.getContext('2d') : null;
+    const halftoneCanvas = document.getElementById('halftone-saturn-canvas');
+    const halftoneCtx = halftoneCanvas ? halftoneCanvas.getContext('2d') : null;
     
     let upperRootPath = null;
     let upperRootLength = 0;
@@ -1908,9 +1898,13 @@
     let observer = null;
     let treeCards = [];
 
-    let veilActive = false;
-    let veilTime = 0;
-    let veilAnimationId = null;
+    let halftoneActive = false;
+    let halftoneTime = 0;
+    let halftoneAnimationId = null;
+    let halftonePoints = [];
+    let halftoneLogicalWidth = 0;
+    let halftoneLogicalHeight = 0;
+    let halftoneObserver = null;
 
     /**
      * Initializes the SVG size and triggers the drawing sequence.
@@ -1932,11 +1926,6 @@
       
       // Clear previous drawings to prevent path multiplication on resize
       svg.innerHTML = '';
-
-      if (veilCanvas) {
-        veilCanvas.width = width;
-        veilCanvas.height = 380;
-      }
 
       drawTree(width, height);
     }
@@ -2063,7 +2052,7 @@
         lowerRootPath.style.strokeDasharray = lowerRootLength;
         lowerRootPath.style.strokeDashoffset = lowerRootLength;
 
-        // Draw hanger thread and inline SVG Saturn planet at the end of the lower root
+        // Draw hanger thread and 4-point astrometric star spark at the end of the lower root
         const lastPoint = lowerPoints[lowerPoints.length - 1];
         
         const hangerLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -2074,24 +2063,24 @@
         hangerLine.setAttribute('stroke', '#ffffff');
         hangerLine.setAttribute('stroke-opacity', '0.22');
         hangerLine.setAttribute('stroke-width', '1');
-        hangerLine.setAttribute('id', 'saturn-hanger');
+        hangerLine.setAttribute('id', 'terminal-star-hanger');
         svg.appendChild(hangerLine);
 
-        const saturnG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        saturnG.setAttribute('id', 'saturn-group');
-        saturnG.setAttribute('transform', `translate(${lastPoint.x}, ${lastPoint.y + 20}) rotate(-14)`);
-        saturnG.style.opacity = '0';
-        saturnG.style.transition = 'opacity 0.6s ease';
+        const starG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        starG.setAttribute('id', 'terminal-star-group');
+        starG.setAttribute('transform', `translate(${lastPoint.x}, ${lastPoint.y + 24})`);
+        starG.style.opacity = '0';
+        starG.style.transition = 'opacity 0.6s ease';
         
-        saturnG.innerHTML = `
-          <!-- Back Ring Segment -->
-          <path d="M -16 0 A 16 4 0 0 1 16 0" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.0" />
-          <!-- Planet Body -->
-          <circle cx="0" cy="0" r="7" fill="#050608" stroke="#ffffff" stroke-width="1.2" />
-          <!-- Front Ring Segment -->
-          <path d="M 16 0 A 16 4 0 0 1 -16 0" fill="none" stroke="#ffffff" stroke-width="1.2" />
+        starG.innerHTML = `
+          <!-- Subtle diagonal astrometric rays -->
+          <path d="M -5.5 -5.5 L -2.5 -2.5 M 5.5 -5.5 L 2.5 -2.5 M -5.5 5.5 L -2.5 2.5 M 5.5 5.5 L 2.5 2.5" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="0.9" stroke-linecap="round" />
+          <!-- 4-point star flare -->
+          <path d="M 0 -12 Q 1.6 -1.6 12 0 Q 1.6 1.6 0 12 Q -1.6 1.6 -12 0 Q -1.6 -1.6 0 -12 Z" fill="#050608" stroke="#ffffff" stroke-width="1.15" stroke-linejoin="round" />
+          <!-- Core pinpoint -->
+          <circle cx="0" cy="0" r="1.4" fill="#ffffff" />
         `;
-        svg.appendChild(saturnG);
+        svg.appendChild(starG);
       }
 
       // =========================================================================
@@ -2142,63 +2131,262 @@
     }
 
     /**
-     * Renders flowing liquid ribbon curves onto the dark-veil canvas.
+     * Precomputes the hexagonal halftone lattice and 3D-projected Saturn geometry
+     * (sphere lighting, banded atmosphere, Cassini division rings, and occlusion).
      */
-    function drawVeil() {
-      if (!veilActive || !veilCtx || !veilCanvas) return;
-      
-      const width = veilCanvas.width;
-      const height = veilCanvas.height;
-      
-      veilCtx.clearRect(0, 0, width, height);
-      veilTime += 0.0032; // slightly faster organic fluid motion
-      
-      // Draw solid masking gradient first to hide stars/gradient underneath
-      const maskGrad = veilCtx.createLinearGradient(0, 0, 0, height);
-      maskGrad.addColorStop(0, 'rgba(5, 6, 8, 0)');
-      maskGrad.addColorStop(0.5, 'rgba(5, 6, 8, 0.75)');
-      maskGrad.addColorStop(1, 'rgba(5, 6, 8, 1)');
-      veilCtx.fillStyle = maskGrad;
-      veilCtx.fillRect(0, 0, width, height);
-      
-      const numWaves = 4;
-      
-      for (let j = 0; j < numWaves; j++) {
-        veilCtx.beginPath();
-        const offset = j * 45;
-        const speed = veilTime * (1 + j * 0.12);
-        
-        veilCtx.moveTo(-50, height + 100);
-        
-        for (let x = -50; x <= width + 50; x += 15) {
-          // Organic overlapping sine waves with increased amplitude for richer movement
-          const wave1 = Math.sin(x * 0.002 + speed + offset) * 90;
-          const wave2 = Math.cos(x * 0.005 - speed * 1.2 + offset * 0.6) * 40;
-          const wave3 = Math.sin(x * 0.01 + speed * 1.5) * 15;
-          
-          const y = height - 110 + (wave1 + wave2 + wave3);
-          veilCtx.lineTo(x, y);
+    function initHalftoneSaturn() {
+      if (!halftoneCanvas || !halftoneCtx) return;
+
+      const width = halftoneCanvas.offsetWidth || container.offsetWidth;
+      const height = halftoneCanvas.offsetHeight || (window.innerWidth <= 768 ? 280 : 440);
+      if (width === 0 || height === 0) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      halftoneCanvas.width = Math.floor(width * dpr);
+      halftoneCanvas.height = Math.floor(height * dpr);
+      halftoneCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      halftoneLogicalWidth = width;
+      halftoneLogicalHeight = height;
+      halftonePoints = [];
+
+      const isMobile = width <= 768;
+      const spacing = isMobile ? 6.5 : 9;
+      const rowStep = spacing * 0.8660254;
+      const maxDotR = spacing * 0.41;
+
+      // Anchor center near the bottom edge so ~half of Saturn rises from the horizon
+      const cx = width * 0.5;
+      const cy = height * 0.88;
+      const R = isMobile ? Math.min(130, width * 0.26) : Math.min(245, width * 0.185);
+
+      // Axial tilt raising the right ring wing higher
+      const tilt = -15 * (Math.PI / 180);
+      const cosT = Math.cos(-tilt);
+      const sinT = Math.sin(-tilt);
+      const ringInc = 0.205;
+
+      // Upper-left directional illumination vector (normalized)
+      const lx = -0.58;
+      const ly = -0.46;
+      const lz = 0.672;
+
+      const cols = Math.ceil(width / spacing) + 1;
+      const rows = Math.ceil(height / rowStep) + 1;
+
+      for (let row = 0; row < rows; row++) {
+        const py = row * rowStep + spacing * 0.5;
+        const xOffset = (row % 2 === 1) ? spacing * 0.5 : 0;
+
+        // Vertical fade at top of canvas so dots emerge cleanly from starfield
+        const topFade = Math.min(1, Math.max(0, (py - 8) / (height * 0.14)));
+        if (topFade <= 0.01) continue;
+
+        for (let col = 0; col < cols; col++) {
+          const px = col * spacing + xOffset;
+
+          // Subtle horizontal edge feathering
+          const edgeDistX = Math.min(px, width - px);
+          const edgeFadeX = Math.min(1, edgeDistX / Math.max(24, width * 0.035));
+          const edgeMask = topFade * edgeFadeX;
+          if (edgeMask <= 0.01) continue;
+
+          const dx = px - cx;
+          const dy = py - cy;
+          const dist = Math.hypot(dx, dy);
+
+          // Rotate into tilted Saturn frame
+          const rx = dx * cosT - dy * sinT;
+          const ry = dx * sinT + dy * cosT;
+          const rzPlane = ry / ringInc;
+          const ringDist = Math.hypot(rx, rzPlane);
+          const ringRatio = ringDist / R;
+          const ringAngle = Math.atan2(rzPlane, rx);
+
+          // Evaluate Ring Density (wide sweep: C-ring, B-ring, Cassini gap, A-ring)
+          let ringDensity = 0;
+          if (ringRatio >= 1.26 && ringRatio <= 2.76) {
+            if (ringRatio < 1.46) {
+              // Inner faint C-ring
+              ringDensity = 0.24 * ((ringRatio - 1.26) / 0.20 + 0.35);
+            } else if (ringRatio < 1.98) {
+              // Dense B-ring with fine concentric grooves
+              ringDensity = 0.78 + 0.16 * Math.sin(ringRatio * 38);
+            } else if (ringRatio <= 2.11) {
+              // Cassini Division gap
+              ringDensity = 0;
+            } else if (ringRatio >= 2.48 && ringRatio <= 2.53) {
+              // Subtle Encke gap
+              ringDensity = 0.08;
+            } else {
+              // Outer crisp A-ring tapering at outer edge
+              const outerEdgeFade = ringRatio > 2.66 ? Math.max(0, 1 - (ringRatio - 2.66) / 0.10) : 1;
+              ringDensity = (0.58 + 0.12 * Math.cos(ringRatio * 32)) * outerEdgeFade;
+            }
+
+            // Cast subtle planet shadow onto the back-right quadrant of the rings
+            if (ringDensity > 0 && ry < 0 && rx > -0.15 * R && rx < 1.08 * R) {
+              const shadowBlend = Math.min(1, (rx + 0.15 * R) / (0.35 * R));
+              ringDensity *= (1 - 0.78 * shadowBlend);
+            }
+          }
+
+          // Evaluate Planet Sphere Intensity
+          let planetIntensity = 0;
+          const inSphere = dist <= R;
+          if (inSphere) {
+            const nx = dx / R;
+            const ny = dy / R;
+            const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+            const ndotl = nx * lx + ny * ly + nz * lz;
+
+            // Subtle atmospheric latitude bands along planet's tilted Y axis
+            const bandPhase = (ry / R) * 14;
+            const bands = 0.90 + 0.10 * Math.sin(bandPhase);
+            const lit = Math.pow(Math.max(0, ndotl), 0.95) * bands;
+
+            // Very delicate dark-side silhouette rim so the sphere stays legible
+            const normDist = dist / R;
+            const rimTrace = normDist > 0.88 ? ((normDist - 0.88) / 0.12) * 0.14 : 0;
+            planetIntensity = Math.max(lit, rimTrace);
+          }
+
+          // 3D Occlusion: front ring (ry >= 0) passes over planet; planet occludes back ring (ry < 0)
+          let kind = 0; // 0 = ambient, 1 = planet, 2 = ring
+          let baseIntensity = 0;
+
+          if (ringDensity > 0 && (ry >= 0 || !inSphere)) {
+            kind = 2;
+            baseIntensity = ringDensity;
+          } else if (inSphere) {
+            kind = 1;
+            baseIntensity = planetIntensity;
+          } else {
+            // Minimalist generative halftone horizon / cosmic dust outside Saturn
+            const radialHalo = Math.exp(-Math.pow((dist - R * 1.6) / (R * 3.0), 2));
+            const horizonSlope = Math.max(0, (py - height * 0.36) / (height * 0.64));
+            const waveField = Math.sin(px * 0.012 + py * 0.018) * Math.cos(px * 0.005 - py * 0.01);
+            const ambientScore = (horizonSlope * 0.55 + radialHalo * 0.45) * (0.5 + 0.5 * waveField);
+
+            if (ambientScore > 0.34) {
+              kind = 0;
+              baseIntensity = (ambientScore - 0.34) * 0.42;
+            }
+          }
+
+          if (baseIntensity > 0.03) {
+            halftonePoints.push({
+              x: px,
+              y: py,
+              kind,
+              base: Math.min(1, baseIntensity),
+              mask: edgeMask,
+              maxR: maxDotR,
+              phase: kind === 2 ? (ringAngle * 2 + ringRatio * 5) : (px * 0.025 + py * 0.025),
+              bandSeed: (ry / R) * 14
+            });
+          }
         }
-        
-        veilCtx.lineTo(width + 50, height + 100);
-        veilCtx.closePath();
-        
-        // Expand the gradient downward beyond the canvas bottom to ensure seamless anchoring
-        const grad = veilCtx.createLinearGradient(0, height - 240, 0, height + 40);
-        const alpha = 0.05 + Math.sin(veilTime + j) * 0.015;
-        grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-        grad.addColorStop(0.5, `rgba(255, 255, 255, ${alpha})`);
-        grad.addColorStop(1, `rgba(255, 255, 255, ${alpha * 1.5})`); // make bottom more visible
-        
-        veilCtx.fillStyle = grad;
-        veilCtx.fill();
       }
-      
-      veilAnimationId = requestAnimationFrame(drawVeil);
+
+      renderHalftoneFrame();
+      setupHalftoneObserver();
     }
 
     /**
-     * Drives the upper and lower roots, scattered card reveals, and aurora glows.
+     * Renders one frame of the generative halftone Saturn using 5 batched opacity paths.
+     */
+    function renderHalftoneFrame() {
+      if (!halftoneCtx || !halftoneLogicalWidth || !halftoneLogicalHeight) return;
+
+      halftoneCtx.clearRect(0, 0, halftoneLogicalWidth, halftoneLogicalHeight);
+
+      // Bucket indices 0..4 map to discrete opacity tiers for minimal draw calls
+      const bucketAlphas = [0.16, 0.32, 0.52, 0.74, 0.94];
+      const buckets = [[], [], [], [], []];
+
+      for (let i = 0; i < halftonePoints.length; i++) {
+        const pt = halftonePoints[i];
+        let val = pt.base;
+
+        if (pt.kind === 2) {
+          // Gentle orbital shimmer along the rings
+          val *= 0.88 + 0.12 * Math.sin(pt.phase - halftoneTime * 1.1);
+        } else if (pt.kind === 1) {
+          // Subtle atmospheric pulse across planet dots
+          val *= 0.94 + 0.06 * Math.sin(pt.bandSeed + halftoneTime * 0.7);
+        } else {
+          // Slow generative breathing in sparse ambient horizon dots
+          const wave = 0.65 + 0.35 * Math.sin(pt.phase + halftoneTime * 0.6);
+          val *= wave;
+        }
+
+        const clamped = Math.max(0, Math.min(1, val)) * pt.mask;
+        const radius = pt.maxR * Math.pow(clamped, 0.78);
+
+        if (radius > 0.35) {
+          const tier = pt.kind === 0
+            ? 0
+            : Math.min(4, Math.floor(clamped * 4.99));
+          buckets[tier].push(pt.x, pt.y, radius);
+        }
+      }
+
+      const TWO_PI = Math.PI * 2;
+      for (let b = 0; b < 5; b++) {
+        const arr = buckets[b];
+        if (arr.length === 0) continue;
+
+        halftoneCtx.fillStyle = `rgba(229, 229, 227, ${bucketAlphas[b]})`;
+        halftoneCtx.beginPath();
+        for (let j = 0; j < arr.length; j += 3) {
+          const x = arr[j];
+          const y = arr[j + 1];
+          const r = arr[j + 2];
+          halftoneCtx.moveTo(x + r, y);
+          halftoneCtx.arc(x, y, r, 0, TWO_PI);
+        }
+        halftoneCtx.fill();
+      }
+    }
+
+    function animateHalftone() {
+      if (!halftoneActive) return;
+      halftoneTime += 0.014;
+      renderHalftoneFrame();
+      halftoneAnimationId = requestAnimationFrame(animateHalftone);
+    }
+
+    function setupHalftoneObserver() {
+      if (!halftoneCanvas || halftoneObserver) return;
+
+      halftoneObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            halftoneCanvas.classList.add('is-visible');
+            if (!halftoneActive) {
+              halftoneActive = true;
+              animateHalftone();
+            }
+          } else {
+            halftoneActive = false;
+            if (halftoneAnimationId) {
+              cancelAnimationFrame(halftoneAnimationId);
+              halftoneAnimationId = null;
+            }
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '80px 0px 80px 0px',
+        threshold: 0.02
+      });
+
+      halftoneObserver.observe(halftoneCanvas);
+    }
+
+    /**
+     * Drives the upper and lower roots, scattered card reveals, and hanging Saturn fade.
      */
     function updateScrollProgress() {
       if (window.innerWidth <= 768) return;
@@ -2292,34 +2480,13 @@
         }
       });
 
-      // 6. Reveal Saturn: fades in during the last 8% of lower root growth
-      let saturnRatio = (lowerRatio - 0.92) / 0.08;
-      saturnRatio = Math.max(0, Math.min(1, saturnRatio));
+      // 6. Reveal Terminal Star Spark: fades in during the last 8% of lower root growth
+      let starRatio = (lowerRatio - 0.92) / 0.08;
+      starRatio = Math.max(0, Math.min(1, starRatio));
 
-      const saturnGroup = document.getElementById('saturn-group');
-      if (saturnGroup) {
-        saturnGroup.style.opacity = saturnRatio;
-      }
-
-      // 7. Fade in and animate the Dark Veil canvas in the final 22% of scrolling
-      let veilRatio = (lowerRatio - 0.78) / 0.22;
-      veilRatio = Math.max(0, Math.min(1, veilRatio));
-
-      if (veilCanvas) {
-        veilCanvas.style.opacity = veilRatio;
-        
-        if (veilRatio > 0) {
-          if (!veilActive) {
-            veilActive = true;
-            drawVeil();
-          }
-        } else {
-          veilActive = false;
-          if (veilAnimationId) {
-            cancelAnimationFrame(veilAnimationId);
-            veilAnimationId = null;
-          }
-        }
+      const terminalStarGroup = document.getElementById('terminal-star-group');
+      if (terminalStarGroup) {
+        terminalStarGroup.style.opacity = starRatio;
       }
     }
 
@@ -2371,18 +2538,15 @@
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(() => {
-        veilActive = false;
-        if (veilAnimationId) {
-          cancelAnimationFrame(veilAnimationId);
-          veilAnimationId = null;
-        }
         initSVG();
+        initHalftoneSaturn();
       }, 100);
     });
 
     // Fire initialization on content loads
     window.addEventListener('load', () => {
       initSVG();
+      initHalftoneSaturn();
       createStarfield();
     });
     window.addEventListener('scroll', updateScrollProgress);
@@ -2390,6 +2554,7 @@
     // Fallback: trigger drawing in case resources load asynchronously
     document.addEventListener('DOMContentLoaded', () => {
       initSVG();
+      initHalftoneSaturn();
       createStarfield();
     });
   </script>
