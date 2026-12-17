@@ -882,58 +882,65 @@
       animation: seed-ripple 2.5s infinite ease-out;
     }
 
-    /* Skills Two-Column Layout */
-    .skills-col {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    /* Skills Scattered Canvas Layout (mirrors 02 / Selected Work) */
+    .section-skills-scattered {
+      margin-bottom: 24vh;
     }
 
-    .skill-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 18px 20px;
-      transition: border-color 0.3s ease, background 0.3s ease;
+    .skill-scatter-1 {
+      grid-column: 1 / span 3;
+      grid-row: 1;
+      min-height: 175px;
+      padding: 22px 20px;
+      margin-top: 52px;
+      transform: translateY(0) rotate(0.3deg);
+      z-index: 2;
     }
 
-    .skill-box:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.05);
+    .skill-scatter-2 {
+      grid-column: 4 / span 5;
+      grid-row: 1;
+      min-height: 235px;
+      padding: 26px 24px;
+      margin-top: 6px;
+      transform: translateY(0) rotate(-0.3deg);
+      z-index: 2;
     }
 
-    .skill-box-label {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      color: var(--accent-color);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      display: block;
+    .skill-scatter-3 {
+      grid-column: 9 / span 4;
+      grid-row: 1;
+      min-height: 220px;
+      padding: 24px 22px;
+      margin-top: -12px;
+      transform: translateY(0) rotate(-0.2deg);
+      z-index: 2;
     }
 
     .skill-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
+      margin-top: 4px;
     }
 
     .skill-pill {
       font-family: var(--font-body);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 300;
       color: var(--text-color);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 5px;
+      border-radius: 3px;
       padding: 4px 10px;
-      line-height: 1.3;
+      line-height: 1.35;
       white-space: nowrap;
-      transition: border-color 0.25s ease, color 0.25s ease;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
     }
 
     .skill-pill:hover {
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
       color: #fff;
     }
 
@@ -1379,9 +1386,17 @@
         gap: 16px;
       }
 
+      .section-work-scattered,
+      .section-skills-scattered {
+        margin-bottom: 80px !important;
+      }
+
       .scatter-priority-1,
       .scatter-priority-2,
       .scatter-priority-3,
+      .skill-scatter-1,
+      .skill-scatter-2,
+      .skill-scatter-3,
       .scatter-card-1,
       .scatter-card-2,
       .scatter-card-3,
@@ -1397,6 +1412,8 @@
       }
 
       .scatter-card {
+        opacity: 1 !important;
+        transform: none !important;
         padding: 22px 20px !important;
       }
 
@@ -1526,34 +1543,13 @@
       </div>
     </div>
 
-    <!-- 02 / EXPERIENCE (Right branch) -->
-    <div class="section-row branch-right">
-      <div class="section-grid">
-        <div class="card-column">
-          <div class="card">
-            <span class="section-label">02 / Experience</span>
-            <h2 class="section-title">Professional <em>Experience</em></h2>
-            <div class="card-body">
-              <div class="project-item">
-                <div class="project-header">
-                  <h3 class="project-title">VISWAM.AI</h3>
-                </div>
-                <div class="project-role">Tech Lead Intern &middot; May 2025 &mdash; July 2025</div>
-                <p class="project-desc">Led a three-member team as Tech Lead during an 8-week AI/ML programme, learning machine learning concepts, supporting fellow interns, and contributing to Swecha's Telugu LLM initiative through Telugu language data collection and corpus development.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 03 / SELECTED WORK (Scattered Canvas Layout & Icarus Storytelling) -->
+    <!-- 02 / SELECTED WORK (Scattered Canvas Layout & Icarus Storytelling) -->
     <div class="section-work-scattered" id="section-work">
       <div class="projects-scatter-container">
         
         <!-- Section Header -->
         <div class="work-section-header">
-          <span class="section-label">03 / Selected Work</span>
+          <span class="section-label">02 / Selected Work</span>
           <h2 class="section-title">Computational <em>Artifacts</em></h2>
           <p class="project-desc">Explorations at the boundary of machine learning, system architecture, and applied research.</p>
         </div>
@@ -1651,110 +1647,84 @@
       </div>
     </div>
 
-    <!-- 04 / LEADERSHIP & COMMUNITY (Right branch) -->
-    <div class="section-row branch-right">
-      <div class="section-grid">
-        <div class="card-column">
-          <div class="card">
-            <span class="section-label">04 / Leadership &amp; Community</span>
-            <h2 class="section-title">Collective <em>Empowerment</em></h2>
-            <div class="card-body">
-              <div class="project-item">
-                <div class="project-header">
-                  <h3 class="project-title"><a href="https://gdg.community.dev/gdg-on-campus-geethanjali-college-of-engineering-and-technology-hyderabad-india/" target="_blank" rel="noopener noreferrer">GDG on Campus GCTC</a></h3>
-                </div>
-                <div class="project-role">Founder &amp; Lead &middot; August 2025 &mdash; Present</div>
-                <p class="project-desc">Founded and established the GDG on Campus chapter at Geethanjali College of Engineering and Technology. Achieved Tier 3 in the Google Cloud Campaign and hosted GSoC awareness sessions for students.</p>
-              </div>
-              <div class="project-item">
-                <div class="project-header">
-                  <h3 class="project-title"><a href="https://www.gctcportal.in/p/new.html" target="_blank" rel="noopener noreferrer">GCTC Portal</a></h3>
-                </div>
-                <div class="project-role">Administrator &middot; February 2026 &mdash; Present</div>
-                <p class="project-desc">Selected as one of the college's student administrators for gctcportal.in &mdash; a competitive, single-seat annual appointment. Managed academic notifications, marks updates, and college announcements via the portal and official Instagram handle. Served as Sub Core &ndash; Technical for the college fest committee, overseeing technical event coordination.</p>
+    <!-- 03 / SKILLS (Scattered 3-Card Canvas Layout) -->
+    <div class="section-work-scattered section-skills-scattered" id="section-skills">
+      <div class="projects-scatter-container">
+
+        <!-- Section Header -->
+        <div class="work-section-header">
+          <span class="section-label">03 / Skills</span>
+          <h2 class="section-title">Instruments of <em>Inquiry</em></h2>
+          <p class="project-desc">Languages, machine learning libraries, and engineering tools behind the models.</p>
+        </div>
+
+        <!-- Scattered 3-Category Canvas -->
+        <div class="projects-scatter-grid">
+
+          <!-- Category 1: Programming Languages -->
+          <div class="scatter-card skill-scatter-1">
+            <div>
+              <h3 class="scatter-card-title">Programming Languages</h3>
+              <div class="skill-pills">
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">Java</span>
+                <span class="skill-pill">C</span>
               </div>
             </div>
           </div>
+
+          <!-- Category 2: ML / Data -->
+          <div class="scatter-card skill-scatter-2">
+            <div>
+              <h3 class="scatter-card-title">ML &amp; Data</h3>
+              <div class="skill-pills">
+                <span class="skill-pill">NumPy</span>
+                <span class="skill-pill">Pandas</span>
+                <span class="skill-pill">Scikit-learn</span>
+                <span class="skill-pill">Matplotlib</span>
+                <span class="skill-pill">Seaborn</span>
+                <span class="skill-pill">Sentence-BERT</span>
+                <span class="skill-pill">EDA</span>
+                <span class="skill-pill">Data Preprocessing</span>
+                <span class="skill-pill">Feature Engineering</span>
+                <span class="skill-pill">Model Evaluation</span>
+                <span class="skill-pill">NLP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Frameworks / Tools -->
+          <div class="scatter-card skill-scatter-3">
+            <div>
+              <h3 class="scatter-card-title">Frameworks &amp; Tools</h3>
+              <div class="skill-pills">
+                <span class="skill-pill">FastAPI</span>
+                <span class="skill-pill">REST APIs</span>
+                <span class="skill-pill">PaddleOCR</span>
+                <span class="skill-pill">PyMuPDF</span>
+                <span class="skill-pill">ReportLab</span>
+                <span class="skill-pill">Git</span>
+                <span class="skill-pill">GitHub</span>
+                <span class="skill-pill">Jupyter Notebook</span>
+                <span class="skill-pill">VS Code</span>
+                <span class="skill-pill">GitHub Actions</span>
+                <span class="skill-pill">Google AI Studio</span>
+                <span class="skill-pill">Firebase</span>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
 
-    <!-- 05 / SKILLS (Two-column: Left = Prog Langs + ML/Data, Right = Frameworks/Tools) -->
-    <div class="section-row branch-left" id="section-skills">
-      <div class="section-grid">
-        <!-- Left Column: Programming Languages & ML/Data -->
-        <div class="card-column">
-          <div class="card">
-            <span class="section-label">05 / Skills</span>
-            <h2 class="section-title">Instruments of <em>Inquiry</em></h2>
-            <div class="card-body">
-              <div class="skills-col">
-                <div class="skill-box">
-                  <span class="skill-box-label">Programming Languages</span>
-                  <div class="skill-pills">
-                    <span class="skill-pill">Python</span>
-                    <span class="skill-pill">Java</span>
-                    <span class="skill-pill">C</span>
-                  </div>
-                </div>
-                <div class="skill-box">
-                  <span class="skill-box-label">ML / Data</span>
-                  <div class="skill-pills">
-                    <span class="skill-pill">NumPy</span>
-                    <span class="skill-pill">Pandas</span>
-                    <span class="skill-pill">Scikit-learn</span>
-                    <span class="skill-pill">Matplotlib</span>
-                    <span class="skill-pill">Seaborn</span>
-                    <span class="skill-pill">Sentence-BERT</span>
-                    <span class="skill-pill">EDA</span>
-                    <span class="skill-pill">Data Preprocessing</span>
-                    <span class="skill-pill">Feature Engineering</span>
-                    <span class="skill-pill">Model Evaluation</span>
-                    <span class="skill-pill">NLP</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Spacer Column (middle gutter) -->
-        <div class="gutter-spacer"></div>
-
-        <!-- Right Column: Frameworks / Tools -->
-        <div class="card-column about-timeline-column">
-          <div class="card timeline-container">
-            <div class="skills-col">
-              <div class="skill-box">
-                <span class="skill-box-label">Frameworks / Tools</span>
-                <div class="skill-pills">
-                  <span class="skill-pill">FastAPI</span>
-                  <span class="skill-pill">REST APIs</span>
-                  <span class="skill-pill">PaddleOCR</span>
-                  <span class="skill-pill">PyMuPDF</span>
-                  <span class="skill-pill">ReportLab</span>
-                  <span class="skill-pill">Git</span>
-                  <span class="skill-pill">GitHub</span>
-                  <span class="skill-pill">Jupyter Notebook</span>
-                  <span class="skill-pill">VS Code</span>
-                  <span class="skill-pill">GitHub Actions</span>
-                  <span class="skill-pill">Google AI Studio</span>
-                  <span class="skill-pill">Firebase</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 06 / CONNECT (Two-column layout) -->
+    <!-- 04 / CONNECT (Two-column layout) -->
     <div class="section-row branch-right" id="section-contact">
       <div class="section-grid">
         <!-- Left Side: Heading block -->
         <div class="card-column contact-heading-column">
           <div class="card contact-heading-card">
-            <span class="section-label">06 / Connect</span>
+            <span class="section-label">04 / Connect</span>
             <span class="contact-sublabel">COLLABORATION &amp; ENQUIRIES</span>
             <h2 class="section-title">Let's map the <em>transits</em> together.</h2>
             <p class="contact-heading-subtext">Open to research collaborations, ML engineering roles, and conversations about exoplanets. If you're working at the intersection of AI and space science &mdash; let's talk.</p>
@@ -1940,14 +1910,19 @@
       const centerX = width / 2;
       
       treeCards = [];
+      let afterWork = false;
       allSections.forEach((section, index) => {
         if (section.classList.contains('section-work-scattered')) {
-          // Section 03 / Selected work is treated as a scattered canvas
+          // Scattered full-width canvases have no side branch line; sections after Selected Work attach to lower root
+          if (section.id === 'section-work') {
+            afterWork = true;
+          }
           return;
         }
 
+        const isConnect = section.id === 'section-contact' || section.id === 'section-connect';
         let card = section.querySelector('.card');
-        if (index === 5 || section.id === 'section-connect') {
+        if (isConnect) {
           card = section.querySelector('.contact-cards-container') || section.querySelector('.card');
         }
         if (!card) return;
@@ -1959,7 +1934,8 @@
           ? (cardRect.right - containerRect.left)
           : (cardRect.left - containerRect.left);
 
-        treeCards.push({ x: cardX, y: cardY, isLeft, index });
+        const skipBranch = section.id === 'section-about' || isConnect;
+        treeCards.push({ x: cardX, y: cardY, isLeft, index, afterWork, skipBranch, section });
       });
 
       // Calculate the Section 03 interruption bounds and Icarus anchor node
@@ -2046,6 +2022,34 @@
         lowerRootPath.setAttribute('stroke-width', '1.5');
         lowerRootPath.setAttribute('fill', 'none');
         lowerRootPath.setAttribute('stroke-linecap', 'round');
+
+        // Smoothly fade the lower root out across the scattered Skills canvas so it doesn't cross behind the middle card
+        const sectionSkills = document.getElementById('section-skills');
+        if (sectionSkills && height > 0) {
+          const skillsRect = sectionSkills.getBoundingClientRect();
+          const fadeStart = Math.max(0, (skillsRect.top - containerRect.top - 40) / height);
+          const fadeBlackStart = Math.max(fadeStart, (skillsRect.top - containerRect.top + 10) / height);
+          const fadeBlackEnd = Math.min(1, (skillsRect.bottom - containerRect.top - 10) / height);
+          const fadeEnd = Math.min(1, (skillsRect.bottom - containerRect.top + 40) / height);
+
+          const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+          defs.innerHTML = `
+            <linearGradient id="skills-fade-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${height}">
+              <stop offset="0" stop-color="#ffffff" />
+              <stop offset="${fadeStart.toFixed(4)}" stop-color="#ffffff" />
+              <stop offset="${fadeBlackStart.toFixed(4)}" stop-color="#000000" />
+              <stop offset="${fadeBlackEnd.toFixed(4)}" stop-color="#000000" />
+              <stop offset="${fadeEnd.toFixed(4)}" stop-color="#ffffff" />
+              <stop offset="1" stop-color="#ffffff" />
+            </linearGradient>
+            <mask id="skills-clear-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">
+              <rect x="0" y="0" width="${width}" height="${height}" fill="url(#skills-fade-grad)" />
+            </mask>
+          `;
+          svg.appendChild(defs);
+          lowerRootPath.setAttribute('mask', 'url(#skills-clear-mask)');
+        }
+
         svg.appendChild(lowerRootPath);
 
         lowerRootLength = lowerRootPath.getTotalLength();
@@ -2087,13 +2091,13 @@
       // 3. Plot connecting Branch Lines for connected sections
       // =========================================================================
       treeCards.forEach(card => {
-        // Skip Section 01 (About Me), Section 03 (Scattered), and Section 06 (Connect)
-        if (card.index === 0 || card.index === 2 || card.index === 5) return;
+        // Skip two-column split sections (About Me and Connect)
+        if (card.skipBranch) return;
         const y = card.y;
         
         const wobble = Math.sin(y * 0.005) * 16 + Math.cos(y * 0.012) * 6;
         let rootX;
-        if (card.index >= 3) {
+        if (card.afterWork) {
           const blend = Math.min(1, (y - lowerStartY) / 140);
           rootX = icarusSeedX + (wobble - startWobble) * blend;
         } else {
@@ -2405,21 +2409,17 @@
         upperRootPath.style.strokeDashoffset = upperRootLength * (1 - upperRatio);
       }
 
-      // 2. Section 01 & 02 Card & Branch Sprouts
+      // 2. Pre-Work Card & Branch Sprouts (About Me)
       treeCards.forEach(cardItem => {
-        if (cardItem.index >= 3) return; // Handled after Icarus
+        if (cardItem.afterWork) return; // Handled after Icarus
         const branch = document.getElementById(`branch-path-${cardItem.index}`);
-        const sectionRow = allSections[cardItem.index];
+        const sectionRow = cardItem.section;
         const cardElements = sectionRow ? sectionRow.querySelectorAll('.card') : [];
 
         let isSprouted = false;
-        if (cardItem.index === 0) {
-          if (sectionRow) {
-            const rowRect = sectionRow.getBoundingClientRect();
-            isSprouted = (rowRect.top <= viewportHeight - rowRect.height * 0.5);
-          } else {
-            isSprouted = (targetY >= cardItem.y - 48);
-          }
+        if (sectionRow && sectionRow.id === 'section-about') {
+          const rowRect = sectionRow.getBoundingClientRect();
+          isSprouted = (rowRect.top <= viewportHeight - rowRect.height * 0.5);
         } else {
           isSprouted = (targetY >= cardItem.y - 48);
         }
@@ -2462,11 +2462,11 @@
         lowerRootPath.style.strokeDashoffset = lowerRootLength * (1 - lowerRatio);
       }
 
-      // 5. Section 04, 05, 06 Card & Branch Sprouts
+      // 5. Post-Work Card & Branch Sprouts (Skills & Connect)
       treeCards.forEach(cardItem => {
-        if (cardItem.index < 3) return; // Handled before Section 03
+        if (!cardItem.afterWork) return; // Handled before Selected Work
         const branch = document.getElementById(`branch-path-${cardItem.index}`);
-        const sectionRow = allSections[cardItem.index];
+        const sectionRow = cardItem.section;
         const cardElements = sectionRow ? sectionRow.querySelectorAll('.card, .contact-cards-container') : [];
 
         let isSprouted = (targetY >= cardItem.y - 48);
