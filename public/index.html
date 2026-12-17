@@ -10,7 +10,7 @@
   <!-- Preconnecting to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -655,7 +655,8 @@
       opacity: 1;
     }
 
-    .scatter-card:hover {
+    .scatter-card:hover,
+    .scatter-card:focus-within {
       border-color: rgba(255, 255, 255, 0.25);
       border-left-color: var(--accent-color);
       background-color: rgba(14, 17, 23, 0.45);
@@ -796,6 +797,66 @@
       opacity: 0.85;
     }
 
+    /* Compact Comic / Manga Hover Speech Bubble for Project Cards */
+    .project-dialog-bubble {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: 16px;
+      width: max-content;
+      max-width: 195px;
+      padding: 7px 14px;
+      background-color: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      border-radius: 50% / 44%;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.3;
+      text-align: center;
+      letter-spacing: 0.005em;
+      box-shadow: 2px 3px 0 #000000, 0 0 0 1px rgba(255, 255, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(5px) scale(0.97);
+      transform-origin: bottom right;
+      transition: opacity 130ms ease-out,
+                  transform 130ms ease-out;
+      z-index: 10;
+    }
+
+    .project-dialog-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      right: 23px;
+      width: 14px;
+      height: 10px;
+      background-color: #000000;
+      clip-path: polygon(16% 0, 100% 0, 0 100%);
+    }
+
+    .project-dialog-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: 25px;
+      width: 10px;
+      height: 8px;
+      background-color: #ffffff;
+      clip-path: polygon(18% 0, 100% 0, 0 100%);
+    }
+
+    .scatter-card:hover .project-dialog-bubble,
+    .scatter-card:focus-visible .project-dialog-bubble,
+    .scatter-card:focus-within .project-dialog-bubble {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 180ms ease-out,
+                  transform 180ms ease-out;
+    }
+
     /* Icarus Reconnection Node (Placement: SVG -> Quote space -> Root pointer) */
     .icarus-story-node {
       position: relative;
@@ -890,30 +951,50 @@
     .skill-scatter-1 {
       grid-column: 1 / span 3;
       grid-row: 1;
-      min-height: 175px;
+      min-height: 155px;
       padding: 22px 20px;
-      margin-top: 52px;
+      margin-top: 28px;
       transform: translateY(0) rotate(0.3deg);
       z-index: 2;
     }
 
     .skill-scatter-2 {
-      grid-column: 4 / span 5;
-      grid-row: 1;
-      min-height: 235px;
-      padding: 26px 24px;
-      margin-top: 6px;
+      grid-column: 2 / span 3;
+      grid-row: 2;
+      min-height: 145px;
+      padding: 20px 20px;
+      margin-top: 24px;
       transform: translateY(0) rotate(-0.3deg);
       z-index: 2;
     }
 
     .skill-scatter-3 {
+      grid-column: 4 / span 5;
+      grid-row: 1;
+      min-height: 225px;
+      padding: 26px 24px;
+      margin-top: 0;
+      transform: translateY(0) rotate(-0.25deg);
+      z-index: 2;
+    }
+
+    .skill-scatter-4 {
       grid-column: 9 / span 4;
       grid-row: 1;
-      min-height: 220px;
+      min-height: 205px;
       padding: 24px 22px;
-      margin-top: -12px;
-      transform: translateY(0) rotate(-0.2deg);
+      margin-top: 40px;
+      transform: translateY(0) rotate(0.25deg);
+      z-index: 2;
+    }
+
+    .skill-scatter-5 {
+      grid-column: 5 / span 6;
+      grid-row: 2;
+      min-height: 210px;
+      padding: 24px 24px;
+      margin-top: -8px;
+      transform: translateY(0) rotate(0.2deg);
       z-index: 2;
     }
 
@@ -1397,6 +1478,8 @@
       .skill-scatter-1,
       .skill-scatter-2,
       .skill-scatter-3,
+      .skill-scatter-4,
+      .skill-scatter-5,
       .scatter-card-1,
       .scatter-card-2,
       .scatter-card-3,
@@ -1415,6 +1498,15 @@
         opacity: 1 !important;
         transform: none !important;
         padding: 22px 20px !important;
+      }
+
+      .project-dialog-bubble {
+        bottom: auto;
+        top: -14px;
+        right: 12px;
+        max-width: 175px;
+        font-size: 0.68rem;
+        padding: 6px 12px;
       }
 
       .icarus-story-node {
@@ -1559,6 +1651,7 @@
           
           <!-- Project 1: Priority 1 (Highest / Largest) -->
           <div class="scatter-card scatter-priority-1" data-priority="1">
+            <div class="project-dialog-bubble">Reminding me I'm unemployed</div>
             <div>
               <div class="scatter-card-eyebrow">
                 <span>PROJ_01 // MULTI-AGENT AI &amp; AUTOMATION</span>
@@ -1586,6 +1679,7 @@
 
           <!-- Project 2: Priority 2 (Medium) -->
           <div class="scatter-card scatter-priority-2" data-priority="2">
+            <div class="project-dialog-bubble">Making a student's life more miserable</div>
             <div>
               <div class="scatter-card-eyebrow">
                 <span>PROJ_02 // OCR &amp; SEMANTIC NLP</span>
@@ -1611,6 +1705,7 @@
 
           <!-- Project 3: Priority 3 (Lowest / Smallest) -->
           <div class="scatter-card scatter-priority-3" data-priority="3">
+            <div class="project-dialog-bubble">My parents pay the bill tho...</div>
             <div>
               <div class="scatter-card-eyebrow">
                 <span>PROJ_03 // REGRESSION &amp; ML</span>
@@ -1658,7 +1753,7 @@
           <p class="project-desc">Languages, machine learning libraries, and engineering tools behind the models.</p>
         </div>
 
-        <!-- Scattered 3-Category Canvas -->
+        <!-- Scattered 5-Category Canvas -->
         <div class="projects-scatter-grid">
 
           <!-- Category 1: Programming Languages -->
@@ -1673,10 +1768,21 @@
             </div>
           </div>
 
-          <!-- Category 2: ML / Data -->
+          <!-- Category 2: Databases -->
           <div class="scatter-card skill-scatter-2">
             <div>
-              <h3 class="scatter-card-title">ML &amp; Data</h3>
+              <h3 class="scatter-card-title">Databases</h3>
+              <div class="skill-pills">
+                <span class="skill-pill">MySQL</span>
+                <span class="skill-pill">SQLite</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: ML / Data -->
+          <div class="scatter-card skill-scatter-3">
+            <div>
+              <h3 class="scatter-card-title">ML/Data</h3>
               <div class="skill-pills">
                 <span class="skill-pill">NumPy</span>
                 <span class="skill-pill">Pandas</span>
@@ -1693,13 +1799,27 @@
             </div>
           </div>
 
-          <!-- Category 3: Frameworks / Tools -->
-          <div class="scatter-card skill-scatter-3">
+          <!-- Category 4: LLM / AI -->
+          <div class="scatter-card skill-scatter-4">
             <div>
-              <h3 class="scatter-card-title">Frameworks &amp; Tools</h3>
+              <h3 class="scatter-card-title">LLM/AI</h3>
               <div class="skill-pills">
-                <span class="skill-pill">FastAPI</span>
-                <span class="skill-pill">REST APIs</span>
+                <span class="skill-pill">Agentic AI</span>
+                <span class="skill-pill">LLM Integration</span>
+                <span class="skill-pill">Google ADK</span>
+                <span class="skill-pill">Groq</span>
+                <span class="skill-pill">LiteLLM</span>
+                <span class="skill-pill">Prompt Engineering</span>
+                <span class="skill-pill">Structured Outputs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 5: Frameworks / Tools -->
+          <div class="scatter-card skill-scatter-5">
+            <div>
+              <h3 class="scatter-card-title">Frameworks/Tools</h3>
+              <div class="skill-pills">
                 <span class="skill-pill">PaddleOCR</span>
                 <span class="skill-pill">PyMuPDF</span>
                 <span class="skill-pill">ReportLab</span>
@@ -1710,6 +1830,7 @@
                 <span class="skill-pill">GitHub Actions</span>
                 <span class="skill-pill">Google AI Studio</span>
                 <span class="skill-pill">Firebase</span>
+                <span class="skill-pill">Pydantic</span>
               </div>
             </div>
           </div>
@@ -1783,7 +1904,7 @@
       
       <!-- Footer Line -->
       <div class="contact-footer">
-        TARGETING: AI/ML ENGINEER &middot; DATA ENGINEER &middot; DATA SCIENTIST
+        TARGETING: AI/ML ENGINEER &middot; NLP ENGINEER &middot; LLM ENGINEER
       </div>
     </div>
 
